@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <title>如何沏茶</title>
+    <link rel="public" type="text/css" href="style.css">  
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:300,300i,400,400i,700i" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    
+    
+    <script trpe=""></script>
+    <style>
+        
+        body {
+            max-width: max-content;
+        font-size: 100%;
+        color: #7f8c97;
+        background-image: url("../img/5.png");       
+        background-size: cover;  
+        background-color: #0e100eee;
+       /*background-attachment: fixed; */ 
+        }
+
+/*-------------主页标题导航-------------*/
+.header1 {  
+            background-color: #0e100eee;/* 导航栏背景颜色 */  
+            color: #e7ede7; /* 导航栏文字颜色 */  
+            padding: 15px 0px 10px 0px; /* 导航栏内边距 */  
+            text-align: center; /* 文本居中对齐 */  
+            z-index: 2;
+            width: 100vw;
+            max-width: 100%;
+            height: 65px;
+            font-size: 2vh;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .nav-container {
+            display: flex; /* 使用flex布局 */
+            justify-content: center; /* 水平居中对齐 */
+            align-items: center; /* 垂直居中对齐 */
+            width: 100%;
+        }
+
+        .header1 ul {
+            list-style-type: none; /* 移除列表样式 */
+            margin: 0;
+            padding: 0;
+            display: flex; /* 使用flex布局使列表项水平排列 */
+            align-items: center; /* 垂直居中对齐 */
+        }
+
+        .header1 ul.main-menu {
+            flex-grow: 1; /* 使main-menu占据可用的最大空间 */
+            justify-content: center; /* 主导航菜单水平居中对齐 */
+        }
+
+        .header1 ul.right-menu {
+            margin-left: auto; /* 将right-menu推到最右边 */
+        }
+
+        .header1 ul li {
+            position: relative; /* 设置为相对定位以便子菜单定位 */
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .header1 ul li a {
+            color: rgb(200, 220, 204); /* 链接颜色 */
+            text-decoration: none; /* 移除下划线 */
+            padding: 5px 10px; /* 链接内边距 */
+            border-radius: 5px; /* 链接边框圆角 */
+            display: inline-block; /* 换行 */
+        }
+
+        /* 下拉菜单样式 */
+        .header1 ul li ul {
+            display: none; /* 默认隐藏下拉菜单 */
+            position: absolute; /* 绝对定位 */
+            top: 100%; /* 下拉菜单在父元素下方 */
+            left: 0;
+            padding: 0;
+            width: 80%;
+            background-color: #353837; /* 菜单背景色 */
+            z-index: 9; /* 将其置顶，不被其他元素遮盖 */
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .header1 ul li ul li {
+            display: block; /* 块级元素 */
+            margin: 0;
+            padding: 5px 10px;
+            text-align: left; /* 文本左对齐 */
+        }
+
+        /* 当鼠标悬停在产品链接上时显示下拉菜单 */
+        .header1 ul li:hover ul {
+            display: block;
+        }
+
+        /* 链接悬停时的背景颜色 */
+        .header1 ul li a:hover {
+            background-color: #434744;
+        }
+
+
+
+/*-------------文本-------------*/
+        .text_alltea_1{
+            position: absolute;
+            top: 5%;
+            left: 30%; /* 从左侧开始定位 */  
+            color: rgb(0, 0, 0); /* 设置文字颜色，如果图片颜色深则可能需要 */  
+            background-color: rgba(255, 255, 255, 0.4); /* 可选的，为文字添加半透明背景 */  
+            padding: 10px; /* 为文字添加一些内边距 */  
+            width: 50%;
+            max-width: 100%;
+            /*transform: translate(50%,-800%);*/
+            padding: 15% 10% 20% 10%;
+            text-indent: 2em; /* 缩进两个字符宽度 */ 
+            white-space: pre-wrap; 
+            color: #16211c;
+            z-index: 0;
+        }
+        .allter_title{
+            position: absolute;
+            top: 15%;
+            left: 45%; /* 从左侧开始定位 */              
+            padding: 10px;  
+            /*padding: 15% 10% 20% 10%;*/
+            white-space: pre-wrap; 
+            color: #e4efea;
+            font-size: 40px;
+        }
+
+        .allteaimg{
+            position: absolute;  
+            top: 35%;
+            left: 27%;
+            width: auto;  
+            height: 50%;  
+            z-index: 1;
+            border-radius: 10px;
+        }
+
+       /* @import url("//unpkg.com/element-ui@2.15.14/lib/theme-chalk/index.css");
+*/
+        .alltitle{
+            position: absolute;
+            top:20%;
+            left:50%;
+            width: 44%;
+
+         
+        }
+        .title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #0e100e;
+            border-color: #e7ede7;
+            border-radius: 2px;
+            color: #e4efea;
+            border-style: dotted; /* 可以是 solid, dotted, dashed 等 */  
+            border-width: 1px; /* 可以是任何有效的CSS长度单位，如 1px, 2em 等 */  
+            border-color: #e7ede7; /* 边框颜色 */ 
+        }
+        .text{
+            text-align: left;
+            font-weight: normal;
+            font-size: medium;
+        }
+
+/*--------------------------------------------------------------------------------------*/
+    .team-box input {
+        position: absolute;
+        display: none;
+        padding: 0;
+        margin: 0;
+    }
+    .team-box form ul{
+        padding: 0 ;
+        margin: 0;
+    }
+    /*标题内容*/
+    .team-box .team-name{
+        position: relative;
+        display: block;
+        width: 420px;
+        transform: rotate(-90deg);
+        top: 197px;
+        left: -185px;
+        text-align: left;
+        padding-left: 25px;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+    }
+    /*标题*/
+    .team-box label {
+        position: relative;
+        display: block;
+        height:450px;
+        width: 45px;
+        z-index: 3;
+        background: #38412e;
+        text-align: center;
+        border-right: 1px solid #cacfbc;
+        border-left: 1px solid #cacfbc;
+        margin-bottom:0;
+        float: left;
+        overflow: hidden;     
+        transition: width 1s ease, background 0.5s ease;
+    }
+    .team-box #rad2 + .team-box label {
+        background: #888;     
+        transition: width 1s ease, background 0.5s ease;
+    }
+    .team-box label:hover,.team-box #rad2 + .team-box label:hover {
+        background: #cacfbc;
+        color: #fff;
+        cursor: pointer;
+    }
+    /*整个的尺寸*/
+    .team-box{
+        left:40%;
+        /*top:50%;*/
+        position: relative;
+        overflow: hidden;
+        padding: 97px 0;
+    }
+    /* 设置手风琴内容部分的样式，包括初始宽度、背景颜色、透明度等，以及过渡效果 */
+    .team-box .accslide {
+        display:block;
+        height:450px;
+        width: 0px;
+        background: #0e100ee0;/*内容全部的底色*/
+        opacity: 0;
+        overflow-x: hidden;
+        float: left;
+            
+        transition: all 1s ease;
+    }
+    /*文字*/
+    .team-box .accslide .team-about{
+        padding: 30px;
+        width: 350px;
+        display: inline-block;
+        float: left;
+        /*文字底部背景*/
+        z-index: 1;
+        color: #e7ede7;
+    }
+    .team-box .accslide .team-img{
+        overflow: hidden; /* 隐藏溢出的部分 */
+        position: relative; 
+
+        object-fit: contain; /* 保持纵横比裁剪 */
+        object-position: right; /* 图片居中显示 */
+        
+        top:18%;
+        display: inline-block;
+        width: 355px;
+        height: 480px;
+        float: right;
+        position: absolute;
+        margin-top: -36px;
+        border: 4px solid #434842;/*图片边框*/
+    }
+
+    .team-box .accslide .team-img .team-img-img{
+        width: 100%; /* 图片宽度设置为容器宽度 */
+        height: 100%; /* 保持纵横比 */
+        object-fit: cover; /* 保持纵横比裁剪 */
+        object-position: center; /* 图片居中显示 */
+        
+        
+    }
+
+    .team-box .accslide .team-inner{
+        width: 750px;
+        background: #687d62;/*不清楚*/
+    }
+    .team-box input[type="radio"]:checked+label ~ .accslide {
+        width: 750px;
+        opacity: 1;
+    }
+    /* team two */
+    .team-box-two-inner{
+        max-width:700px;
+        margin: 0 auto;
+        position: relative;
+    }
+    .team-box-two-inner .team-two-about{
+        position: relative;
+        max-width: 395px;
+        padding: 40px 80px 40px 40px;
+        background: #f4f4f4;
+    }
+    .team-box-two-inner .team-two-about p{
+        max-width: 280px;
+    }
+    .team-two-social a{
+        width: 30px;
+        height: 30px;
+        display: inline-block;
+        text-align: center;
+    }
+    .team-two-image{
+        margin-left: -40px;
+        position: relative;
+    }
+    .team-two .navPrev {
+        position: absolute;
+        top: 15%;
+        left: 15px;
+        z-index: 0
+    }
+    .team-two .navPrev span {
+        display: table-cell;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+    .team-two .navPrev:hover span {
+        width: 270px;
+    }
+    .team-two .navPrev span img {
+        position: relative;
+        margin: auto 0px;
+        cursor: pointer;
+        width: 270px;
+    }
+    .team-two .navNext {
+        position: absolute;
+        top: 15%;
+        right: 15px;
+        z-index: 2;
+    }
+    .team-two .navNext span {
+        width: 270px;
+        display: table-cell;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+    .team-two .navNext span img {
+        position: relative;
+        margin: auto 0px;
+        cursor: pointer;
+        width: 270px;
+    }
+    .team-two .owl-team .owl-prev{
+        position: absolute;
+        top: 83px;
+        height: 382px;
+        margin: 0;
+        padding: 0;
+        width: 205px;
+        background: transparent;
+        border: 0;
+        border-radius:0;
+    }
+    .team-two .owl-team .owl-prev{
+        left: 0;
+    }
+    .team-two-left,.team-two-right{
+        position: absolute;
+        top: 0;
+        height: 379px;
+        width: 100%;
+        cursor: pointer;
+    }
+    .team-two-right-nav, .team-two-left-nav{
+        position: relative;
+        max-width: 70px;
+        height:378px;
+        text-align: center;
+        color: #cacfbc;
+        background: yellow;
+    }
+    .team-two-right-nav{
+        float: right;
+    }
+    .team-two-left-nav{
+        float: left;
+    }
+    .team-two-right-nav h4 {
+        position: relative;
+        width: 300px;
+        display: block;
+        transform: rotate(90deg);
+        top: 140px;
+        right: 115px;
+        text-align: left;
+        margin: 0;
+        padding-left: 15px;
+        text-transform: uppercase;
+    }
+    .team-two-left-nav i{
+    position: relative;
+        top: 12px;
+        font-size: 20px;
+        color: #cacfbc;
+    }
+    .team-two-left-nav .team-verticle-line{
+        position: relative;
+        height: 80px;
+        width: 2px !important;
+        display: block !important;
+        margin: 0 auto;
+        background: #cacfbc;
+        top: 20px;
+    }
+    .team-two-left-nav h4 {
+        position: relative;
+        width: 300px;
+        display: block;
+        transform: rotate(-90deg);
+        top:90px;
+        right: 115px;
+        text-align: left;
+        margin: 0;
+        padding-right: 15px;
+        text-transform: uppercase;
+    }
+    .team-two-right-nav i{
+        position: absolute;
+        bottom: 15px;
+        right: 23px;
+        font-size: 20px;
+        color: #cacfbc;
+    }
+    .team-two-right-nav .team-verticle-line{
+        height: 80px;
+        width: 2px !important;
+        display: inline-block !important;
+        background: #cacfbc;
+        position: absolute;
+        bottom: 55px;
+        right: 33px;
+    }    
+        
+        .team-box .team-name {
+        position: relative;
+        display: block;
+        width: 420px;
+        transform: rotate(-90deg);
+        top: 197px;
+        left: -185px;
+        text-align: left;
+        padding-left: 25px;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+    }
+        p{
+            font-size: 14px;
+            text-align: justify;
+        }
+    .text-white {
+        color: #fff!important;
+    }
+   
+    ul li{
+        text-decoration: none;
+        list-style: none;
+    }
+    
+    .btn-danger{
+        padding: 12px 40px;
+        border-radius: 50px;
+        margin-top: 30px;
+        background: #809d80;
+        border: none;
+    }
+    .btn-danger:hover {
+    background: #cacfbc; /* 悬停时的背景颜色 */
+    box-shadow: 0 12px 16px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+    }
+
+    .btn-danger:active {
+    background: #0c4223; /* 点击时的背景颜色 */
+    }
+
+    .btn-danger:link {
+    background: #6f7771; /* 点击时的背景颜色 */
+    }
+    .btn-danger:visited {
+    background: #6f7771; /* 点击时的背景颜色 */
+    }
+
+    .btn-danger:focus {
+        background: #6f7771;
+    }
+/*-------------------------------------------------------------------------*/
+    .video-container {
+        position: absolute;
+        top:22%;
+        left:4%;
+        width: 340px; /* 视频容器宽度 */
+        height: 450px; /* 视频容器高度 */
+        margin: 20px auto;
+        border: 1px solid #cacfbc;
+    }    
+
+    </style>
+
+<!-- jQuery library -->
+<script src="https://code.5g-o.com/wp-content/uploads/2020/02/jquery.min_.js"></script>
+<!-- Latest compiled JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+</head>
+
+<body>
+    
+    <header class="header1">
+        <div class="nav-container">
+            <ul class="main-menu">  
+                <li><a href="../main/Tmian.html">首页</a></li>  
+                <li><a href="../history/history.html">茶的历史</a></li>
+                <li>  
+                  <a href="../type/mainType.html">茶的种类</a>  
+                  <ul>  
+                    <li><a href="../type/redtea.html">红茶</a></li>  
+                    <li><a href="../type/greentea.html">绿茶</a></li>  
+                    <li><a href="../type/qingtea.html">青茶</a></li>  
+                    <li><a href="../type/yellowtea.html">黄茶</a></li> 
+                    <li><a href="../type/blacktea.html">黑茶</a></li> 
+                    <li><a href="../type/whitetea.html">白茶</a></li> 
+                  </ul>  
+                </li>              
+                <li><a href="maketea.html">如何沏茶</a></li>  
+                <li><a href="../share/upload.html">分享心得</a></li>
+            </ul>
+            <ul class="right-menu">
+                <li><a href="../share/login.html">登录</a></li>
+                <!--<?php
+                    session_start();
+                    if (isset($_SESSION['username'])) {
+                        echo "<li><a href='#'>{$_SESSION['username']}</a></li>";
+                    } else {
+                        echo "<li><a href='login.php'>登入</a></li>";
+                    }
+                    ?>-->  
+            </ul>
+        </div>
+    </header>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <section id="team" class="team circle-left">     
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="team-box">
+                        <form>
+                            <ul>
+                                <!--accordian first slide-->
+                                <li>
+                                    <input id="rad1" type="radio" checked name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad1"><span class="team-name text-white">温具/WENJU</span></label>
+                                    <div class="accslide d-flex">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    用热水冲淋茶壶，包括壶嘴、壶盖，同时冲淋茶杯，随后即将茶壶、茶杯沥干。温具的目的是提高茶具温度，使茶叶冲泡后温度相对稳定，不使温度过快下降，影响茶汤的风味。这对较粗老茶叶的冲泡尤为重要。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="温具.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/温具.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!--accordian second slide-->
+                                <li>
+                                    <input id="rad2" type="radio" name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad2"><span class="team-name text-white">置茶/ZHICAH</span></label>
+                                    <div class="accslide">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    按茶壶或茶杯的大小，往泡茶的壶（杯）里置入一定数量的茶叶。置入茶叶后，可以观赏壶（杯）里的茶叶形状与颜色。如果你所用来泡茶的是白色盖碗，则茶色与白色相映成趣，极具观赏价值。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="置茶.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/置茶.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!--accordian third slide-->
+                                <li>
+                                    <input id="rad3" type="radio" name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad3"><span class="team-name text-white">冲泡/CHONGPAO</span></label>
+                                    <div class="accslide">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    置茶入壶（杯）后，按照茶与水的比例，将开水冲入壶中。冲水时，除乌龙茶冲水须溢出壶口、壶嘴外，通常以冲水八分满为宜。如果使用玻璃杯或白瓷杯冲泡，可以特别注重欣赏的细嫩的茶叶，冲水也以七八分满为度。冲水时有“凤凰三点头”的讲究，就是将水壶下倾上提三次，这既是主人向宾客点头致意，也能使茶叶和茶水上下翻动，使茶汤浓度一致。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="冲泡.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/冲泡.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!--accordian 4 slide-->
+                                <li>
+                                    <input id="rad4" type="radio" name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad4"><span class="team-name text-white">倒茶/DAOCHA</span></label>
+                                    <div class="accslide">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    冲泡好的茶应先倒进茶海里，然后再从茶海倒进客人的茶杯（品茗杯）中。茶海又称公道杯，取分茶公道之意。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="倒茶.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/倒茶.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!--accordian 5 slide-->
+                                <li>
+                                    <input id="rad5" type="radio" name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad5"><span class="team-name text-white">奉茶/FENGCHA</span></label>
+                                    <div class="accslide">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    奉茶时，需要用茶盘托着送给客人，放置客人右手前方。奉茶的时候，主人还须用空余的手做出请茶的姿势，此时客人可用右手食指和中指并拢弯曲，轻轻敲打桌面，以表谢意。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="奉茶.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/奉茶.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <!--accordian 6 slide-->
+                                <li>
+                                    <input id="rad6" type="radio" name="rad">
+                                    <!--verticle text-->
+                                    <label for="rad6"><span class="team-name text-white">品茶/PINCHA</span></label>
+                                    <div class="accslide">
+                                        <div class="team-inner">
+                                            <div class="team-about">
+                                                <p>
+                                                    茶泡好之后不可急于饮用，而是应该先观色察形，接着端杯闻香，再啜汤赏味。赏味时，应让茶汤从舌尖沿舌两侧流到舌根，再回到舌头，如此反复二三次，以留下茶汤清香甘甜的回味。
+                                                </p>
+                                                <span class="hr-line ml-0 mt-4 mb-4"></span>
+                                                <button type="button" class="btn btn-danger video-button" data-video-src="品茶.mp4">观看操作视频</button>
+                                            </div>
+                                            <div class="team-img">
+                                                <img class="team-img-img" src="../img/品茶.png" alt="team-img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="video-container">
+        <video id="main-video" width="100%" height="100%" controls>
+            <source id="video-source" src="video1.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频。
+        </video>
+    </div>
+
+
+
+    <script src="changeVieo.js"></script>     
+</body>
+
+</html>

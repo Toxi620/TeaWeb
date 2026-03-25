@@ -1,0 +1,5 @@
+@import url("//unpkg.com/element-ui@2.15.14/lib/theme-chalk/index.css");
+
+el-collapse{
+    background-color: #0e100e;
+}

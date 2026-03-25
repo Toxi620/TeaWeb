@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <title>中国茶历史</title>
+    <link rel="stylesheet" href="http://www.helloweba.com/demo/css/main.css" />
+    <link rel="stylesheet" href="style.css" />
+   <!-- <link rel="styleheet" type="text/css" href="history.css">  -->
+    <script trpe=""></script>
+    <style>
+        
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        h2.top_title{
+            border-bottom:none;
+            background:none;
+            text-align:center;
+            line-height:32px; 
+            font-size:20px
+        }
+        h2.top_title span{
+            font-size:12px; 
+            color:#666;
+            font-weight:500
+        }
+       /* body{
+            background-color: rgb(241, 247, 242);
+            margin: 0px;
+            padding: 0px;
+            
+        }*/
+
+/*-------------主页标题导航-------------*/
+        .header1 {  
+            background-color: #0e100eee;/* 导航栏背景颜色 */  
+            color: #e7ede7; /* 导航栏文字颜色 */  
+            padding: 15px 0px 10px 0px; /* 导航栏内边距 */  
+            text-align: center; /* 文本居中对齐 */  
+            z-index: 2;
+            width: 100vw;
+            max-width: 100%;
+            height: 65px;
+            font-size: 2vh;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .nav-container {
+            display: flex; /* 使用flex布局 */
+            justify-content: center; /* 水平居中对齐 */
+            align-items: center; /* 垂直居中对齐 */
+            width: 100%;
+        }
+
+        .header1 ul {
+            list-style-type: none; /* 移除列表样式 */
+            margin: 0;
+            padding: 0;
+            display: flex; /* 使用flex布局使列表项水平排列 */
+            align-items: center; /* 垂直居中对齐 */
+        }
+
+        .header1 ul.main-menu {
+            flex-grow: 1; /* 使main-menu占据可用的最大空间 */
+            justify-content: center; /* 主导航菜单水平居中对齐 */
+        }
+
+        .header1 ul.right-menu {
+            margin-left: auto; /* 将right-menu推到最右边 */
+        }
+
+        .header1 ul li {
+            position: relative; /* 设置为相对定位以便子菜单定位 */
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .header1 ul li a {
+            color: rgb(200, 220, 204); /* 链接颜色 */
+            text-decoration: none; /* 移除下划线 */
+            padding: 5px 10px; /* 链接内边距 */
+            border-radius: 5px; /* 链接边框圆角 */
+            display: inline-block; /* 换行 */
+        }
+
+        /* 下拉菜单样式 */
+        .header1 ul li ul {
+            display: none; /* 默认隐藏下拉菜单 */
+            position: absolute; /* 绝对定位 */
+            top: 100%; /* 下拉菜单在父元素下方 */
+            left: 0;
+            padding: 0;
+            width: 80%;
+            background-color: #353837; /* 菜单背景色 */
+            z-index: 3; /* 将其置顶，不被其他元素遮盖 */
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .header1 ul li ul li {
+            display: block; /* 块级元素 */
+            margin: 0;
+            padding: 5px 10px;
+            text-align: left; /* 文本左对齐 */
+        }
+
+        /* 当鼠标悬停在产品链接上时显示下拉菜单 */
+        .header1 ul li:hover ul {
+            display: block;
+        }
+
+        /* 链接悬停时的背景颜色 */
+        .header1 ul li a:hover {
+            background-color: #434744;
+        }
+
+
+/*-------------------------------------------------------------------------------------*/
+        .title{
+            /*left:80%;*/
+            color: #e7ede7;
+            font-size:100px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            padding: 80px 80px 20px 63%;
+        }
+
+        .subtitle{
+            color: #e7ede7;
+            font-size:16px;
+            font-weight: middle;
+            
+            padding: 0px 56px 112px 66%;
+        }
+
+     
+
+        
+
+    </style>
+
+</head>
+
+<body>
+    <header class="header1">
+        <div class="nav-container">
+            <ul class="main-menu">  
+                <li><a href="../main/Tmian.html">首页</a></li>  
+                <li><a href="history.html">茶的历史</a></li>
+                <li>  
+                  <a href="../type/mainType.html">茶的种类</a>  
+                  <ul>  
+                    <li><a href="../type/redtea.html">红茶</a></li>  
+                    <li><a href="../type/greentea.html">绿茶</a></li>  
+                    <li><a href="../type/qingtea.html">青茶</a></li>  
+                    <li><a href="../type/yellowtea.html">黄茶</a></li> 
+                    <li><a href="../type/blacktea.html">黑茶</a></li> 
+                    <li><a href="../type/whitetea.html">白茶</a></li> 
+                  </ul>  
+                </li>              
+                <li><a href="../maketea/maketea.html">如何沏茶</a></li>  
+                <li><a href="../share/upload.html">分享心得</a></li>
+            </ul>
+            <ul class="right-menu">
+                <li><a href="../share/login.html">登录</a></li>
+                <!--<?php
+                    session_start();
+                    if (isset($_SESSION['username'])) {
+                        echo "<li><a href='#'>{$_SESSION['username']}</a></li>";
+                    } else {
+                        echo "<li><a href='login.php'>登入</a></li>";
+                    }
+                    ?>-->  
+            </ul>
+        </div>
+    </header>
+    
+
+    
+    
+        <div>
+            <p class="title">茶的历史</p>
+            <p class="subtitle">中国茶文化博大精深，是中国传统文化的组成部分</p>
+        </div>
+
+
+    <section   id="cd-timeline" class="cd-container">
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-picture">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>茶叶的起源</h2>
+                <p>神农氏是我国古代传说的三皇炎帝，传说中农业和医药的发明者。约在公元前的2730～2697年。即原始社会的新石器时代，传说茶叶为神农氏所发现和作药用。“又传他曾尝百草，发现药材，教人治病”(《辞海》)。成书于东汉的《神农本草》载：“神农尝百草，日遇七十二毒，得荼而解之。”“荼”即“茶”的古体字。该书还记载了古人以茶为药的事实：“茗，苦茶，味甘苦，微寒，无毒。主瘘疮和小便，去疾渴热，令人少睡。秋采之苦主下食消气。注：春采之。”经过2000年时间的检验，此记载成为科学之说。足见古人对茶叶药用价值早已有了深刻的认识。</p>
+                <span class="cd-date">公元前2730～2697年（新石器时代）</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-movie">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>茶叶的发现及使用</h2>
+                <p>早在相传为孔子所删订的我国第一部诗歌总集《诗经》里多有记载。《诗经》中的作品，据考证，最早始于周初，最晚当在春秋中叶，其中不少诗章即言及“采荼”、“食荼”。在采用赋的手法写就的《七月》诗中，主要记述了西周时代劳动人民一年四季辛勤劳作的情形。其第六章载：“九月叔苴。采荼薪樗，食我农夫。”据《尔雅》一书说“茶”乃“茶”的古体字。《辞海》中“茶”条亦同此说。可解释“采荼”为“采摘茶树之叶”以备充饥果腹。其他诗章“茶”字亦多有所见，如《邯风·谷风》中的“淮谓荼苦，其甘如荠”;《豳风·鸱鸮》中的“予手拮据，予所捋荼”;《郑风·出其东门》中的“出其闺阇，有女如荼”;《大雅·繇》中的“周原既既，堇茶如饴”等，说明在当时“荼”早已进入劳动人民的生活之中，而且视为充饥济时之甘饴，也就是说茶叶文化已在当时初步形成了。</p>
+                
+                <span class="cd-date">周初至春秋中叶</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-picture">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>周朝</h2>
+                <p>人们还用荼为祭品，在2000多年前，饮茶之风在我国形成。东晋的《华阳国志》载：“周武王伐纣，实得巴蜀……丹漆、茶、密……皆纳贡之。”三国时神医华佗的《食说》中亦载：“苦荼之食，益意思。”这是说，饮用苦荼可以提神醒脑，兴奋精神，增益思维。东西两晋，茶事更为兴盛。扬州牧桓温请客，只上果品和茶汤，开创了以茶待客，俭朴办事新风。吏部尚书陆纳接待谢安，呈上茶果，其侄陆傲把自己私下备的山珍海味同时端上，谢走后，陆尚书杖侄40大板，忿其铺张：“汝既不能光益叔，柰何秽吾素业?”左思爱女也爱茶，把“吾家有爱女”、“心为茶葬剧”写进《娇女诗》,从此左思成为我国以茶入诗的开山鼻祖。到了南北朝时，朝廷贵族宴会皆设茗饮。</p>
+               
+                <span class="cd-date">公元前1046-前771年</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-movie">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>唐朝</h2>
+                <p>被后世尊奉为“茶圣”、“茶神”的唐代陆羽，生于唐开元二十一年(公元733年),他涉猎百家经典，对山上茶林产生了浓厚的兴趣，课诗之暇，种、采、制、煮。后辗转江、浙，沿途考察名茶产地和名泉名川，在壮年结庐湖州苕溪之滨，自号桑苎翁，竟陵子，闭门著述《茶经》,成于唐至德乾元(756—759年),即世界上第一部关于茶的专门著作，被称为世界饮茶百科全书，成为茶道的经典，茶文化的精华。该书3卷10章，对茶叶的起源、种植、性状、品质、产地、采制、烹饮方法及茶具用水等进行深入细致的研究记述，无不精美新奇。陆羽于唐贞元二十年(804年)冬逝世。经陆羽毕生心血研究与弘扬茶学，集文化与经济于一体，造福人类，绵无止期，在《茶经》影响下,将我国研究茶文化推向一个新阶段,著茶书很多,约有100多种。</p>
+                <p>唐代陈藏器的《本草拾遗》提出“诸药为各病之药,茶为万病之药。"唐代也出现茶宴,据《茶事拾遗》载:“钱起……与赵莒为茶宴”。钱起为唐代有名“大历十才子”之--,他还专门写过一首《与赵莒茶宴》的诗中唐以后,饮茶风盛,出现了正式茶宴,唐代大型茶宴以在顾渚山举办的最著名。顾渚山位于湖州和常州交界处,每到早春采茶时,两州太守要到顾渚山来监制贡献皇帝的名茶“紫笋荼"和“阳羡茶",同时邀请社会名流、“茶博士"品尝鉴定,形成每年一度的大型茶宴。</p>
+                <span class="cd-date">公元618年-907年</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-movie">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>宋朝</h2>
+                <p>宋代林洪《山家清供》中载:“茶即药也。"宋代文学家苏东坡写下:“何须魏帝一丸药,且尽卢全七碗旅"的名诗句。宋崇宁五年(1106年)福建顺昌有--廖刚曾任过工部尚书,著有文集17卷,还著有高宗御览的《世采堂诗集》,诗集中有一首《诗韵卢骏给事试荼》曰:“春容未动柳梢头,宠赐初惊远自瓯;蟹眼翻云连色起,兔毫抉雪滞香浮。出尘香味端难品,无滓肝肠可耐搜;青锁夜长应不寐,珊瑚重见万金钩。"这首试茶诗,不仅形象地描述茶叶入水后如“蟹眼翻云,免毛抉雪,"同时把宋代起即很有名的大叶茶之色、香、味描述得十分得体。
+                    自古以来啜茶品茗,--直受到文人雅士、书画名家的酷爱。南宋诗人陆游年逾80时仍"唾壶藤尾已从省，茶灶笔床已自随。"可见老诗人嗜茶之深,他一生写下了300多首茶诗,是现存茶诗最多的诗人。</p>
+                <span class="cd-date">公元960年-1279年</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-movie">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>明清</h2>
+                <p>明清时代,人们对茶文化更有深人的研究。明人谈修说的好:茶是山林草木叶,关系国家大经。明代养生学家杭州人高濂~是位爱茶如命的才子。他在著名的《论茶品》里再现了对茶的采、藏、煎、试的独到才华。每年舂临红南,他便汲虎跑清泉,煮龙井新芽,高卧深山恋茶,竟日不归。明代世界名医李明珍在《本草纲目》中对茶的药用价值作了许多描述和下了比较完整的研究结论:“茶苦味寒,……最能降火,火为百病,火降则上清矣。"清代乾隆皇帝是历代最好茶的帝王,他六次南巡,四次幸临杭州西湖茶区,留下许多茶诗。年八旬时他拟退位,近臣劝谏说:“国不可一日无君。"乾隆帝笑答:“君不可一日无茶。”</p>
+                <span class="cd-date">公元1368年-1912年</span>
+            </div>
+        </div>
+        <div class="cd-timeline-block">
+            <div class="cd-timeline-img cd-movie">
+                <img style="width: 50px;height: auto;" src="../img/logo.png">
+            </div>
+    
+            <div class="cd-timeline-content">
+                <h2>现代</h2>
+                <p>现代人更喜欢研究茶事茶文化。伟大文学家鲁迅一直喜欢饮茶,曾是多家茶楼的座上客。他说:“会喝好茶是一种清福,不过要享这种清福,首先必须有功夫,其次是练习出来的特别感觉。"他写作时一是抽烟,二是喝茶。画坛大师张大千更是不可一日无茶,他每日的生活内容几乎是品茗、作画。他久居海外却从不改变这爱饮茶的传统生活习惯。
+                    有人统计,在古典名著中写茶最多的是《金瓶梅》共600多处,而茶写的最妙的当数《红楼梦》,全书60多处写到茶,被赞为"一部《红楼梦》,满纸茶叶香。"怪不得有人说,要知茶文化,可读《红楼梦》。</p>
+                <span class="cd-date">至今</span>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="https://cdnjs.cloudflare.com/apjax/libs/jqurey/3.1.0/jquery.min,js"></script>
+    <script src="history.js"></script>
+</body>
+
+</html>

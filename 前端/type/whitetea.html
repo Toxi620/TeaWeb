@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+    <title>白茶</title>
+    
+    <script trpe=""></script>
+    <style>
+        
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        body {
+            font-size: 100%;
+            color: #7f8c97;
+            background-image: url("../img/6.png");         
+            background-size: cover;  
+            background-attachment: fixed; 
+        }
+/*-------------主页背景图-------------*/
+        .homepageimg{
+            position: relative;
+            overflow:hidden; /*确保图片不被裁剪*/
+            z-index: -1;
+        }
+        .homepageimg img{
+            background-position: relative;
+            display:inline-block;
+            max-width: 100%;
+            height: auto; 
+            filter: blur(2px); /* 模糊半径 */     
+        }
+        .homepageimg::after{
+            content: "";  
+            position: absolute;  
+            bottom: 0%;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            background: linear-gradient(to top, rgba(241, 247, 242,1), rgba(241, 247, 242,0) 30%); /* 从下到上，从完全不透明到完全透明 */
+        }
+
+/*-------------主页标题导航-------------*/
+.header1 {  
+            background-color: #0e100eee;/* 导航栏背景颜色 */  
+            color: #e7ede7; /* 导航栏文字颜色 */  
+            padding: 15px 0px 10px 0px; /* 导航栏内边距 */  
+            text-align: center; /* 文本居中对齐 */  
+            z-index: 2;
+            width: 100vw;
+            max-width: 100%;
+            height: 40px;
+            font-size: 2vh;
+            position: absolute;
+            left: 0;
+            top: 0;
+            margin-bottom: 0;
+        }
+
+        .nav-container {
+            display: flex; /* 使用flex布局 */
+            justify-content: center; /* 水平居中对齐 */
+            align-items: center; /* 垂直居中对齐 */
+            width: 100%;
+        }
+
+        .header1 ul {
+            list-style-type: none; /* 移除列表样式 */
+            margin: 0;
+            padding: 0;
+            display: flex; /* 使用flex布局使列表项水平排列 */
+            align-items: center; /* 垂直居中对齐 */
+        }
+
+        .header1 ul.main-menu {
+            flex-grow: 1; /* 使main-menu占据可用的最大空间 */
+            justify-content: center; /* 主导航菜单水平居中对齐 */
+        }
+
+        .header1 ul.right-menu {
+            margin-left: auto; /* 将right-menu推到最右边 */
+        }
+
+        .header1 ul li {
+            position: relative; /* 设置为相对定位以便子菜单定位 */
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .header1 ul li a {
+            color: rgb(200, 220, 204); /* 链接颜色 */
+            text-decoration: none; /* 移除下划线 */
+            padding: 5px 10px; /* 链接内边距 */
+            border-radius: 5px; /* 链接边框圆角 */
+            display: inline-block; /* 换行 */
+        }
+
+        /* 下拉菜单样式 */
+        .header1 ul li ul {
+            display: none; /* 默认隐藏下拉菜单 */
+            position: absolute; /* 绝对定位 */
+            top: 100%; /* 下拉菜单在父元素下方 */
+            left: 0;
+            padding: 0;
+            width: 80%;
+            background-color: #353837; /* 菜单背景色 */
+            z-index: 3; /* 将其置顶，不被其他元素遮盖 */
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .header1 ul li ul li {
+            display: block; /* 块级元素 */
+            margin: 0;
+            padding: 5px 10px;
+            text-align: left; /* 文本左对齐 */
+        }
+
+        /* 当鼠标悬停在产品链接上时显示下拉菜单 */
+        .header1 ul li:hover ul {
+            display: block;
+        }
+
+        /* 链接悬停时的背景颜色 */
+        .header1 ul li a:hover {
+            background-color: #434744;
+        }
+
+
+/* --------------为底部导航栏设置样式 --------------------*/  
+        .fixed-bottom-left-nav {  
+            position: fixed; /* 固定在窗口上 */  
+            bottom: 20px; /* 距离窗口底部的距离 */  
+            left: 30px; /* 距离窗口左侧的距离 */  
+            background-color: #f8f9fa00; /* 背景颜色 */  
+            padding: 10px; /* 内边距 */  
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); /* 可选：添加阴影，使导航栏与页面内容区分开 */  
+            z-index: 999; /* 提高z-index，确保它不会被其他元素遮挡 */  
+            
+        }  
+        
+        .fixed-bottom-left-nav ul {  
+            list-style-type: none; /* 移除列表标记 */  
+            padding: 0; /* 移除内边距 */  
+            margin: 0; /* 移除外边距 */  
+        }  
+        
+        .fixed-bottom-left-nav li {  
+            display: inline-block; /* 列表项并排显示 */  
+            margin-right: 20px; /* 列表项之间的间距 */  
+        }  
+        
+        .fixed-bottom-left-nav a {  
+            text-decoration: none; /* 移除链接下划线 */               
+            color: #e7ede7;/* 链接颜色 */ 
+            font-weight: bold;
+        }
+/*--------------------------------------------------------*/
+        .name{
+            font-family: STXinwei; 
+            font-size: 240px;
+            font-weight: bolder;
+            color: #e7ede7;
+            position: absolute;
+            top: 25%;
+            left: 4%;
+        }
+        .engname{
+            font-family: STXinwei; 
+            font-size: 180px;
+            font-weight: bolder;
+            color: #e7ede7;
+            position: absolute;
+            top: 73%;
+            left: 36%;
+        }
+        .text{
+            font-size: 14px;
+            font-weight: middle;
+            color: #e7ede7;
+            position: absolute;
+            padding: 0px 80px 0px 0px;
+            top: 21%;
+            left: 72%;
+        }
+        .sub1{
+            font-size: 20px;
+            font-weight: middle;
+            color: #e7ede7;
+            position: absolute;
+            top:53%;
+            left: 6%;
+        }
+        .sub2{
+            font-size: 20px;
+            font-weight: middle;
+            color: #e7ede7;
+            position: absolute;
+            top: 67%;
+            left: 83%;
+        }
+        .img1{
+            z-index: -2;
+            position: absolute;
+            top:16%;
+            left: 28%;
+            object-fit: cover;
+            height: 68%;
+            width: auto;
+            margin: 0;  
+            padding: 0; 
+            border-radius: 5px;  
+        }
+        .img2{
+            position: absolute;
+            top:108%;
+            left: 8%;
+            object-fit: cover;
+            height: 50%;
+            width: auto;
+            margin: 0;  
+            padding: 0; 
+            border-radius: 20px; 
+        }
+/*------------------------视频--------------------------------*/
+.video-container {
+            position: absolute;
+            top:104%;
+            left:52%;
+            width: 55%; /* 容器宽度，可以根据需要调整 */
+            max-width: 600px; /* 最大宽度 */
+            margin: 0 auto; /* 居中 */
+            border: 2px solid #e7ede7; /* 边框 */
+            border-radius: 10px; /* 圆角 */
+            overflow: hidden; /* 确保圆角生效 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+        }
+
+        .video {
+            width: 100%; /* 视频宽度适应容器 */
+            height: auto; /* 自动调整高度 */
+        }
+
+        /* 其他样式示例 */
+        .video:hover {
+            filter: brightness(0.8); /* 鼠标悬停时调暗视频 */
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5); /* 半透明背景 */
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .play-button, .volume-control, .progress-bar {
+            color: white; /* 控件颜色 */
+        }
+/*--------------------------------------------------------*/
+
+        .liuyan{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: absolute;
+            top:144%;
+            left:76%;
+        }
+
+        .liuyan_title{
+            color: #e7ede7;
+            text-align: center;
+            font-size: 50px;
+        }
+
+        .form{
+            
+            color: #e7ede7;
+            text-align: left;
+            font-size: 20px;
+            width: 180%;
+            max-width: 280px;
+        }
+
+        #username, #content {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #content {
+            min-height: 100px;
+            /*margin-bottom: 2%;*/
+        }
+
+        .tijiao{
+            width: 100%;
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            outline: none;
+            color:#fff;
+            background-color: rgb(81, 123, 92);
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px #3a4c3d;
+        }
+        .niceButton:hover{
+        background-color: #697a6f;
+        }
+        .niceButton:active{
+            background-color: #939c95;
+            box-shadow: 0 5px #3a4c3d;
+            transform:translateY(4px);
+        }
+
+        .form textarea {
+            resize: none; 
+        }
+        .form input[type="text"],
+        .form textarea {
+            font-weight: middle;
+            font-size: 14px; /* 调整字体大小 */
+        }
+
+        .liuyan_subtitle{
+            position: absolute;
+            left:-128%;
+            top:2%;
+            /*top: 350px;*/
+            color: #e7ede7;
+            
+            font-size: 40px;
+            text-align: center;
+        }  
+        
+        .liuyan_subtext{
+            background-color: #0e100e80;
+            border-radius: 10px;
+            position: absolute;
+            left:-172%;
+            top:15%;
+            color: #e6ece6;
+            text-align: left;
+            font-size: 18px;
+            width: 145%;
+            height: 290px; /* 设置高度 */
+            overflow-y: auto; /* 当内容超出固定高度时显示垂直滚动条 */
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+            word-wrap: break-word; /* Ensure words break to the next line */
+            white-space: normal;
+        }       
+
+        label {
+        display: block;
+        margin-top: 1em;        
+        }
+        *:required {
+        background-color: #e7ede7;
+        border-radius: 5px;
+        }
+/*------------------------------------------------------------------------*/
+
+.carousel-container {
+            position: absolute;
+            top:163%;
+            left:3%;
+            width: 575px;
+            height: 18%;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 3px solid #0e100e;
+            border-radius: 5px;
+            background-color: #0e100e90;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .carousel-text {
+            position: absolute;
+            width: 94%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            font-size: 16px;
+            color: #e6ece6;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+
+        .carousel-text.active {
+            opacity: 1;
+        }
+
+        .carousel-subtext{
+            text-align: center;
+            font-size:30px;
+            font-weight: bold;
+        }
+/*----------------------------------*/
+.black-box{
+            z-index: -3;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            background-color: #0e100e80; /* 半透明黑色背景 */
+        }
+
+/*----------------------------------------------------------*/
+        /* 滚动条宽度*/
+        div::-webkit-scrollbar {
+        width: 6px;
+        }
+        /* 滚动条轨道*/
+        div::-webkit-scrollbar-track {
+        background: #5e885950;
+        border-radius: 2px;
+        }
+        /* 小滑块*/
+        div::-webkit-scrollbar-thumb {
+        background: #5e8859;
+        border-radius: 10px;
+        }
+        div::-webkit-scrollbar-thumb:hover {
+        background: #40a0ff;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <header class="header1">
+        <div class="nav-container">
+            <ul class="main-menu">  
+                <li><a href="../main/Tmian.html">首页</a></li>  
+                <li><a href="../history/history.html">茶的历史</a></li>
+                <li>  
+                  <a href="../type/mainType.html">茶的种类</a>  
+                  <ul>  
+                    <li><a href="../type/redtea.html">红茶</a></li>  
+                    <li><a href="../type/greentea.html">绿茶</a></li>  
+                    <li><a href="../type/qingtea.html">青茶</a></li>  
+                    <li><a href="../type/yellowtea.html">黄茶</a></li> 
+                    <li><a href="../type/blacktea.html">黑茶</a></li> 
+                    <li><a href="whitetea.html">白茶</a></li> 
+                  </ul>  
+                </li>              
+                <li><a href="../maketea/maketea.html">如何沏茶</a></li>  
+                <li><a href="../share/upload.html">分享心得</a></li>
+            </ul>
+            <ul class="right-menu">
+                <li><a href="../share/login.html">登录</a></li>
+                <!--<?php
+                    session_start();
+                    if (isset($_SESSION['username'])) {
+                        echo "<li><a href='#'>{$_SESSION['username']}</a></li>";
+                    } else {
+                        echo "<li><a href='login.php'>登入</a></li>";
+                    }
+                    ?>-->  
+            </ul>
+        </div>
+    </header>
+
+    <div class="black-box"></div>
+    
+    <div>
+        <p class="name">白茶</p>
+        <p class="sub1">【英文名】：Whitetea</p>
+        <p class="engname">WHITETEA</p>
+        <p class="sub2">【茶类】：轻发酵</p>
+        <p class="text">白茶属微发酵茶，是中国茶农创制的传统名茶。中国六大茶类之一。指一种采摘后，不经杀青或揉捻，只经过晒或文火干燥后加工的茶。具有外形芽毫完整，满身披毫，毫香清鲜，汤色黄绿清澈，滋味清淡回甘的品质特点。属轻微发酵茶，是中国茶类中的特殊珍品。因其成品茶多为芽头，满披白毫，如银似雪而得名。</p>
+        <img class="img1" src="../img/白茶茶水.jpg">
+    </div>
+    
+    <nav class="fixed-bottom-left-nav">  
+        <ul>  
+            <li><a href="../type/redtea.html">红茶</a></li>  
+            <li><a href="../type/greentea.html">绿茶</a></li>  
+            <li><a href="../type/qingtea.html">青茶</a></li>  
+            <li><a href="../type/yellowtea.html">黄茶</a></li> 
+            <li><a href="../type/blacktea.html">黑茶</a></li> 
+            <li><a href="../type/whitetea.html">白茶</a></li>    
+        </ul>  
+    </nav>  
+   
+    <div>
+        <img class="img2" src="../img/白茶茶叶.jpg">
+    </div>
+
+    <div class="video-container">
+        <video class="video" controls>
+            <source src="./video/白茶.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频。
+        </video>
+        <!-- 自定义控件示例，可以根据需要添加 -->
+        <!-- <div class="video-controls">
+            <div class="play-button">Play</div>
+            <div class="volume-control">Volume</div>
+            <div class="progress-bar">Progress</div>
+        </div> -->
+    </div>
+
+
+<div class="liuyan"> 
+    <h1 class="liuyan_title">匿名留言板</h1><br>
+    <form action="submit.php" method="post" class="form">
+        <label for="username">用户名:<span class="req"></label>
+        <input type="text" id="username" name="username" required><br>
+        <label for="content">留言内容:<span class="req"></span></label>
+        <textarea id="content" name="content" required></textarea><br><br>
+        <input type="submit" value="提交" class="tijiao">
+    </form>
+    <h2 class="liuyan_subtitle">所有留言</h2>
+    <div id="messages" class="liuyan_subtext">
+        
+<!--       <?php
+        $conn = new mysqli('localhost', 'root', '', 'tea');
+        if ($conn->connect_error) {
+            die("连接失败: " . $conn->connect_error);
+        }
+        $sql = "SELECT username, content, created_at FROM messages ORDER BY created_at DESC";
+        $result = $conn->query($sql);
+        if ($result->num_rows > 0) {
+            while($row = $result->fetch_assoc()) {
+                echo "<p><strong>" . htmlspecialchars($row["username"]) . "</strong><br>" . $row["created_at"] . "<br>" . htmlspecialchars($row["content"]) . "</p><hr>";
+            }
+        } else {
+            echo "暂无留言";
+        }
+        $conn->close();
+        ?>-->
+
+    </div>
+</div>  
+
+<div class="carousel-container">
+    <div class="carousel-text active"><div class="carousel-subtext">白茶对心血管健康的益处</div>
+       研究表明，白茶中的茶多酚含量高，可以有效提高人体免疫力，进一步保护心血管系统。白茶中的活性酶及纤维素等物质，能够促进脂肪分解代谢，有效控制胰岛素分泌，分解血液中多余的糖分，促进血糖平衡。对于高血压患者，白茶能够很好地降低血脂和胆固醇含量，从而改善血管的张力，降低血管的脆性，提高血管的通透性，有效地减低心脏压力。</div>
+    <div class="carousel-text"><div class="carousel-subtext">白茶对免疫系统的益处</div>
+       白茶富含多种维生素和氨基酸等物质，这些成分能够辅助促进免疫系统的功能，增强身体的抵抗力。此外，白茶还含有茶多酚酶抑制剂，能够减轻炎症反应，辅助提高身体对病原体的免疫力。适量饮用白茶，可以帮助身体更好地抵御外界病毒和细菌的侵袭。</div>
+    <div class="carousel-text"><div class="carousel-subtext">白茶对消化系统的益处</div>
+    白茶具有一定的助消化效果。白茶中的咖啡碱等成分可以与体内胃酸发生反应，从而促进胃肠蠕动，达到助消化效果。这对于缓解消化不良、胃胀等症状有一定的帮助。但需要注意的是，白茶虽好，也要适量饮用，避免过量摄入导致的不适症状。</div>
+</div>
+
+
+<script src="carousel.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+
+.carousel {
+    top: 25%;
+    left: 60%;
+    position: absolute;
+    width: 500px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    
+}
+
+.carousel-images {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.carousel-item {
+    position: relative; /* 使文字容器相对于图片定位 */
+    width: 100%;
+    height: 100%;
+
+}/**/
+
+.carousel-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持图片的宽高比，裁剪以适应容器 */
+    border-radius: 10px;
+}
+.carousel-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持纵横比裁剪 */
+    object-position: center; /* 图片居中显示 */
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色背景 */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+button.prev {
+    left: 10px;
+}
+
+button.next {
+    right: 10px;
+}
+
+button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
